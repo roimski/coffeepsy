@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru" data-theme="dark">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1lHNtGg/vUKyLLTzI+YU5/DoWvj89KhCFmrVdT0C7uo=' 'sha256-QdNSWj1b8p7JBjwaVI1cBReay1Q9UOoJMLXvoyjLzvA='; style-src 'sha256-lqt63qw0hWXbBJGxf0pWmPotJTAbi3Bqhqixvaayspw='; font-src data:; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pwxzNa0RoHHp452Bkt2JwKPRlnhbx3HbSG1/vEcep6M=' https://mc.yandex.ru/metrika/tag.js 'sha256-QdNSWj1b8p7JBjwaVI1cBReay1Q9UOoJMLXvoyjLzvA='; style-src 'sha256-qXzVPsCzSXKoXTBfgcCFY2s/rg9tOVr7ywix/DaA4kg='; font-src data:; img-src 'self' data: https://mc.yandex.ru; connect-src https://mc.yandex.ru; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
 <meta name="referrer" content="no-referrer">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -352,6 +352,17 @@ body.pouring #visual{visibility:hidden}
 @media(max-width:370px){#lastSound{left:calc(100% + 7px)}#back{right:calc(100% + 7px)}}
 header .brand{margin:0;min-height:0;max-width:none;text-wrap:nowrap;overflow-wrap:normal}
 @media (scripting:none){#test,#visual,nav{display:none}noscript{max-width:34em;line-height:1.55}}
+#statsNotice{margin:0 auto;width:min(940px,100%);padding:14px 22px 18px;display:flex;align-items:center;justify-content:center;gap:22px;border-top:1px solid var(--line);font-size:14px;line-height:1.55;color:var(--mid)}
+#statsNotice[hidden],.pouring #statsNotice{display:none}
+#statsNotice p{max-width:60ch}
+#statsNotice div{display:flex;gap:10px}
+#statsNotice div button{color:var(--fg);border:1px solid var(--line);border-radius:32px;padding:10px 18px;min-height:44px}
+#statsNotice div button:hover{background:var(--panel)}
+#statsDetails{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
+body:has(#statsNotice:not([hidden])){display:flex;flex-direction:column}
+body:has(#statsNotice:not([hidden])) main{flex:1;min-height:0;padding-bottom:24px}
+@media(max-width:740px){#statsNotice{padding:10px 18px 16px;flex-direction:column;text-align:center;gap:10px;font-size:13px}#statsNotice div button{padding:9px 16px}}
+@media(max-height:780px) and (orientation:portrait){body:not(.finished):has(#statsNotice:not([hidden])) #vessel{width:min(27svh,55vw)}body:has(#statsNotice:not([hidden])) #test{margin-top:16px}}
 </style>
 <body>
 <header>
@@ -373,6 +384,20 @@ header .brand{margin:0;min-height:0;max-width:none;text-wrap:nowrap;overflow-wra
 <div class="dots" aria-label="Ход теста" role="progressbar"></div></div>
 <article id="result" hidden></article>
 <footer id="bottom" hidden><div class="foot"><button class="link" id="edit">Изменить ответы</button><button class="cta" id="again">Пройти заново<svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button></div><p>Сходство с публичными образами — игра в ассоциации.</p></footer></main>
+<aside id="statsNotice" hidden aria-label="Статистика сайта">
+ <p>Разрешить Яндекс Метрике использовать cookie для статистики посещений и результатов теста? <button id="statsDetails">Подробнее</button></p>
+ <div><button id="statsNo">Отказаться</button><button id="statsYes">Разрешить</button></div>
+</aside>
+<template id="statsInfo">
+ <p id="statsState"></p>
+ <p>Яндекс Метрика помогает узнать, сколько людей начинает и завершает тест и какие напитки чаще выпадают. Повторным считается новое прохождение до конца в том же браузере.</p>
+ <p>Если вы согласны, Яндекс получит технические данные о посещении, в том числе IP-адрес, сведения об устройстве и источнике перехода. Счётчик использует cookie. Сайт сообщит о начале и завершении теста, повторном прохождении и названии напитка.</p>
+ <p>Ответы, баллы, добавки и сравнения с президентами в статистику не отправляются. Вебвизор выключен. <a href="https://yandex.ru/legal/confidential/" rel="noopener noreferrer" target="_blank">Политика конфиденциальности Яндекса</a></p>
+ <p>Тест доступен при любом выборе. Изменить его можно в меню «Статистика». При отключении страница обновится.</p>
+ <button id="statsOptOut">Отказаться от статистики</button>
+ <button id="statsOptIn">Разрешить статистику</button>
+</template>
+<template id="statsTag"><script async src="https://mc.yandex.ru/metrika/tag.js?id=115174550" referrerpolicy="no-referrer"></script></template>
 <section id="loader" hidden aria-label="Подготовка результата">
  <button class="round" data-sound id="loaderSound"></button>
  <div id="loadingGroup">
@@ -386,7 +411,7 @@ header .brand{margin:0;min-height:0;max-width:none;text-wrap:nowrap;overflow-wra
 <dialog id="modal" aria-labelledby="title"><div class="row"><h2 id="title"></h2><button class="round" id="close" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div><div id="inside"></div></dialog>
 <template id="panel1"><p>Текущие ответы будут удалены. Выбранная тема сохранится.</p><button id="restart">Начать заново<span>↻</span></button><button id="cancel">Отмена</button></template>
 <template id="panel2"><div class="find"><input type="search" maxlength="100" autocomplete="off" spellcheck="false" placeholder="Поиск по имени или стране" aria-label="Имя или страна"></div><p class="small">В списке также есть члены коллективных президиумов и временные главы государств. Сведения на 17 декабря 2026 года.</p><div id="list"></div></template>
-<template id="panel3"><button id="how">О тесте<span>→</span></button><button id="lookup">Президенты<span>→</span></button><button id="soundSetting">Звук загрузки<span></span></button><button id="reset">Начать заново<span>↻</span></button></template>
+<template id="panel3"><button id="how">О тесте<span>→</span></button><button id="lookup">Президенты<span>→</span></button><button id="soundSetting">Звук загрузки<span></span></button><button id="statsSetting">Статистика<span>→</span></button><button id="reset">Начать заново<span>↻</span></button></template>
 <template id="panel4"><p>Какой кофе подходит вашему характеру? Оцените 24 утверждения о себе. В конце вас ждут чашка кофе и сравнение с публичными образами президентов.</p><p>Прочитайте утверждение. Передвиньте ползунок или нажмите на одну из подписей. Середина шкалы означает «Мне всё равно».</p><p>Нажмите «Далее», чтобы сохранить ответ. К предыдущим утверждениям можно вернуться стрелкой.</p><p>Сходство с президентами — игра в ассоциации с их публичными образами. Тест не определяет ваши политические взгляды.</p><p>Ответы остаются в этом браузере. На общем устройстве их сможет увидеть следующий пользователь. Чтобы удалить ответы, выберите «Начать заново» в меню.</p></template>
 <script>
 'use strict';
@@ -847,6 +872,66 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)silence()})
 window.addEventListener('pagehide',silence);
 soundButtons();
 const range=$('#range'),modal=$('#modal'),inside=$('#inside'),key='cc.cup.24.v2';
+const stats=(()=>{
+ const counter=115174550, consentKey='cc.stats.choice.v1', completedKey='cc.stats.completed.v1';
+ const available=location.origin==='https://coffeepsy.ru' && counter>0;
+ const read=name=>{try{return localStorage.getItem(name)}catch{return null}};
+ const write=(name,v)=>{try{if(v===null)localStorage.removeItem(name);else localStorage.setItem(name,v)}catch{}};
+ const box=$('#statsNotice');
+ let choice=read(consentKey), active=false, priorFinish=read(completedKey)==='yes';
+ const drinks=new Set(['Кофе','Американо','Лунго','Капучино','Раф','Латте','Флэт уайт']);
+ function send(...args){
+  if(!active)return;
+  try{window.ym(counter,...args)}catch{}
+ }
+ function enable(){
+  if(!available||choice!=='yes'||active)return;
+  try{
+   if(typeof window.ym!=='function'){
+    const queue=function(){(queue.a=queue.a||[]).push(arguments)};
+    queue.l=Date.now();window.ym=queue;
+   }
+   active=true;
+   let from='';
+   try{const source=new URL(document.referrer);if(/^https?:$/.test(source.protocol))from=source.origin+'/'}catch{}
+   send('init',{defer:true,webvisor:false,clickmap:false,trackLinks:false,trackHash:false,accurateTrackBounce:true});
+   send('hit','https://coffeepsy.ru/',{title:'Личность с кофе',referer:from});
+   document.head.append(document.importNode($('#statsTag').content,true));
+  }catch{active=false}
+ }
+ function choose(v,store=true){
+  if(store)write(consentKey,v);
+  choice=v;box.hidden=choice==='yes'||choice==='no';
+  if(modal.open)modal.close();
+  if(choice==='yes'){enable();return}
+  priorFinish=false;write(completedKey,null);
+  if(active){send('destruct');active=false;location.reload()}
+ }
+ function settings(){
+  show('Статистика','#statsInfo');
+  $('#statsState').textContent=choice==='yes'?'Сбор статистики разрешён.':'Сбор статистики выключен.';
+  $('#statsOptIn').onclick=()=>choose('yes');
+  $('#statsOptOut').onclick=()=>choose('no');
+ }
+ if(available){
+  box.hidden=choice==='yes'||choice==='no';
+  $('#statsDetails').onclick=settings;
+  $('#statsYes').onclick=()=>choose('yes');
+  $('#statsNo').onclick=()=>choose('no');
+  window.addEventListener('storage',e=>{if(e.key===consentKey||e.key===null)choose(read(consentKey),false)});
+  enable();
+ }
+ return {
+  menu(){const b=$('#statsSetting');b.hidden=!available;b.onclick=settings},
+  start(){send('reachGoal','quiz_start')},
+  finish(drink){
+   if(!active||!drinks.has(drink))return;
+   send('reachGoal','quiz_finish',{coffee:drink});
+   if(priorFinish||read(completedKey)==='yes')send('reachGoal','quiz_repeat');
+   priorFinish=true;write(completedKey,'yes')
+  }
+ }
+})();
 let cursor=0,answers=[],theme='dark',locked=false;
 try{
  let s=JSON.parse(localStorage.getItem(key)||localStorage.getItem('cc.cup.18.v1'));
@@ -977,7 +1062,11 @@ function goBack(){if(cursor>0&&!document.body.classList.contains('pouring')){cur
 $('#back').onclick=goBack;
 function go(){
  if(locked||cursor>=count||modal.open)return;
- locked=true;answers[cursor]=Number(range.value);cursor++;
+ locked=true;
+ const freshAnswer=cursor===answers.length;
+ answers[cursor]=Number(range.value);cursor++;
+ if(freshAnswer&&cursor===1)stats.start();
+ if(freshAnswer&&cursor===count)stats.finish(recipe(answers).base);
  if(cursor===count&&ready){pourResult();return}
  render(true);setTimeout(()=>locked=false,260);
 }
@@ -1008,7 +1097,7 @@ function catalog(){
 }
 $('#directory').onclick=catalog;
 $('#menu').onclick=()=>{
- show('Личность с кофе','#panel3');
+ show('Личность с кофе','#panel3');stats.menu();
  const updateSound=()=>{$('#soundSetting span').textContent=soundOn?'Включён':'Выключен'};updateSound();$('#soundSetting').onclick=()=>{$('#lastSound').click();updateSound()};
  $('#lookup').onclick=catalog;$('#reset').onclick=confirmReset;
  $('#how').onclick=()=>show('О тесте','#panel4')
