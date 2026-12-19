@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru" data-theme="dark">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-37Bwp0/9ZWjNhBXWNy9wRdAU14cdYFnhr/EP8Iu31Rs=' https://mc.yandex.ru/metrika/tag.js 'sha256-NXbr//AFrmKVTZrl/ADS0MSIbxuKcvW1/rt0fTX0xvg='; style-src 'sha256-c4unA8LgGrbB+26gL821PQjgvFs2XhPhLs9uKVOmIWM='; font-src data:; img-src 'self' data: https://mc.yandex.ru; connect-src https://mc.yandex.ru; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-toQ8ftkzyhQF/MVxVc9bwZXPITTjY0cZZiKqGqSPI0w=' https://mc.yandex.ru/metrika/tag.js 'sha256-NXbr//AFrmKVTZrl/ADS0MSIbxuKcvW1/rt0fTX0xvg='; style-src 'sha256-TmNm0/0iyFN14TBwuJr6IZFVKs+WLGglenQO9KkBSm0='; font-src data:; img-src 'self' data: https://mc.yandex.ru; connect-src https://mc.yandex.ru; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
 <meta name="referrer" content="no-referrer">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -301,6 +301,7 @@ h1,h2,h3{letter-spacing:-.025em;word-spacing:.04em;font-weight:520}
 .eyebrow{letter-spacing:.18em;color:var(--mid);font-weight:650}
 .eyebrow:before,.eyebrow:after{width:24px;opacity:.34}
 #directory{font-weight:550}
+#brew .recommendation{max-width:29ch;margin:0 auto;font-size:clamp(15px,1.3vw,18px);font-weight:520;line-height:1.45;color:var(--mid);text-wrap:balance}
 #brew .headline{font-weight:590;letter-spacing:-.04em}
 #brew p,#result p{letter-spacing:0;word-spacing:.01em}
 #result h2{font-weight:580}
@@ -390,7 +391,7 @@ header .brand{margin:0;min-height:0;max-width:none;text-wrap:nowrap;overflow-wra
 #prompt:before,#prompt:after{width:16px}
 #question{font-size:clamp(28px,min(2.85vw,4.4svh),47px);max-width:23em;min-height:3.51em;text-wrap:balance}
 #intro .lead{max-width:38ch}
-#intro .duration{display:block;color:var(--fg);font-weight:550;margin-top:.38rem}
+#intro .length{display:block;color:var(--fg);font-weight:550;margin-top:.38rem}
 #intro #oldVersion{margin:-10px auto 16px;font-size:13px}
 .finished main{max-width:1220px;grid-template-columns:43% 57%;row-gap:36px;padding-top:32px}
 .finished #visual{padding-right:5%}
@@ -488,14 +489,14 @@ body:has(#statsNotice:not([hidden])) main{flex:1;min-height:0;padding-bottom:24p
 <section id="comparison" hidden></section>
 <footer id="bottom" hidden><div class="foot"><button class="link" id="edit">Изменить ответы</button><button class="cta" id="again">Пройти заново<svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button></div><p>Портрет и сходство с публичными образами — игра в ассоциации.</p></footer></main>
 <aside id="statsNotice" hidden aria-label="Статистика сайта">
- <p>Разрешить Яндекс Метрике использовать cookie для статистики посещений и результатов теста? <button id="statsDetails">Подробнее</button></p>
+ <p>Разрешить Яндекс Метрике использовать cookie для статистики посещений и получать названия напитка и портрета? <button id="statsDetails">Подробнее</button></p>
  <div><button id="statsNo">Отказаться</button><button id="statsYes">Разрешить</button></div>
 </aside>
 <template id="statsInfo">
  <p id="statsState"></p>
- <p>Яндекс Метрика помогает узнать, сколько людей начинает и завершает тест и какие напитки чаще выпадают. Повторным считается новое прохождение до конца в том же браузере.</p>
- <p>Если вы согласны, Яндекс получит технические данные о посещении, в том числе IP-адрес, сведения об устройстве и источнике перехода. Счётчик использует cookie. Сайт сообщит о начале и завершении теста, повторном прохождении и названии напитка.</p>
- <p>Ответы, баллы, добавки и сравнения с президентами в статистику не отправляются. Вебвизор выключен. <a href="https://yandex.ru/legal/confidential/" rel="noopener noreferrer" target="_blank">Политика конфиденциальности Яндекса</a></p>
+ <p>Яндекс Метрика помогает узнать, сколько людей начинает и завершает тест, какие напитки и портреты чаще выпадают. Повторным считается новое прохождение до конца в том же браузере.</p>
+ <p>Если вы согласны, Яндекс получит технические данные о посещении, в том числе IP-адрес, сведения об устройстве и источнике перехода. Счётчик использует cookie. Сайт сообщит о начале и завершении теста, повторном прохождении, названиях напитка и портрета.</p>
+ <p>Отдельные ответы, текст портрета, положения на шкалах, добавки и сравнения с президентами в статистику не отправляются. Вебвизор выключен. <a href="https://yandex.ru/legal/confidential/" rel="noopener noreferrer" target="_blank">Политика конфиденциальности Яндекса</a></p>
  <p>Тест доступен при любом выборе. Изменить его можно в меню «Статистика». При отключении страница обновится.</p>
  <button id="statsOptOut">Отказаться от статистики</button>
  <button id="statsOptIn">Разрешить статистику</button>
@@ -514,7 +515,7 @@ body:has(#statsNotice:not([hidden])) main{flex:1;min-height:0;padding-bottom:24p
 <dialog id="intro" aria-labelledby="introTitle" aria-describedby="introLead introGuide">
  <canvas id="introCup" width="400" height="400" aria-hidden="true"></canvas>
  <h2 id="introTitle">Как пройти тест</h2>
- <p class="lead" id="introLead">Вспомните, как вы обычно поступаете. В конце вас ждут ваш портрет и чашка кофе.<span class="duration">48 утверждений · 10–15 минут</span></p>
+ <p class="lead" id="introLead">Оцените, насколько каждое утверждение про вас. В конце мы посоветуем вам кофе.<span class="length">48 утверждений</span></p>
  <p id="oldVersion" hidden>Тест обновился. Ответы из прошлой версии не влияют на новый результат.</p>
  <ul class="guide" id="introGuide">
   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h6m8 0h6M2 10v4m20-4v4"/><circle cx="12" cy="12" r="4"/></svg><p>Передвиньте ползунок или нажмите на подпись под шкалой. Середина означает <strong>«Мне всё равно»</strong>.</p></li>
@@ -526,7 +527,7 @@ body:has(#statsNotice:not([hidden])) main{flex:1;min-height:0;padding-bottom:24p
 <template id="panel1"><p>Текущие ответы будут удалены. Выбранная тема сохранится.</p><button id="restart">Начать заново<span>↻</span></button><button id="cancel">Отмена</button></template>
 <template id="panel2"><div class="find"><input type="search" maxlength="100" autocomplete="off" spellcheck="false" placeholder="Поиск по имени или стране" aria-label="Имя или страна"></div><p class="small">В списке также есть члены коллективных президиумов и временные главы государств. Сведения на 17 декабря 2026 года.</p><div id="list"></div></template>
 <template id="panel3"><button id="how">О тесте<span>→</span></button><button id="lookup">Президенты<span>→</span></button><button id="soundSetting">Звук загрузки<span></span></button><button id="statsSetting">Статистика<span>→</span></button><button id="reset">Начать заново<span>↻</span></button></template>
-<template id="panel4"><p>Какой кофе подходит вашему характеру? Оцените 48 утверждений о себе. На прохождение уйдёт примерно 10–15 минут. В конце вас ждут чашка кофе, портрет и сравнение с публичным образом президента.</p><p>Прочитайте утверждение. Передвиньте ползунок или нажмите на одну из подписей. Середина шкалы означает «Мне всё равно».</p><p>Нажмите «Далее», чтобы сохранить ответ. К предыдущим утверждениям можно вернуться стрелкой.</p><p>Шкалы показывают, к какому способу действовать вы чаще склонялись. Метка у середины означает, что явного перевеса нет. Если все ответы на эту тему — «Мне всё равно», метки не будет.</p><p>Портрет и сходство с президентами — игра в ассоциации. Тест не определяет ваши политические взгляды.</p><p>Ответы остаются в этом браузере. На общем устройстве их сможет увидеть следующий пользователь. Чтобы удалить ответы, выберите «Начать заново» в меню.</p></template>
+<template id="panel4"><p>Какой кофе подходит вашему характеру? Оцените 48 утверждений о себе. В конце вы узнаете, какой кофе стоит попробовать, и увидите свой портрет и сравнение с публичным образом президента.</p><p>Прочитайте утверждение. Передвиньте ползунок или нажмите на одну из подписей. Середина шкалы означает «Мне всё равно».</p><p>Нажмите «Далее», чтобы сохранить ответ. К предыдущим утверждениям можно вернуться стрелкой.</p><p>Шкалы показывают, к какому способу действовать вы чаще склонялись. Метка у середины означает, что явного перевеса нет. Если все ответы на эту тему — «Мне всё равно», метки не будет.</p><p>Портрет и сходство с президентами — игра в ассоциации. Тест не определяет ваши политические взгляды.</p><p>Ответы остаются в этом браузере. На общем устройстве их сможет увидеть следующий пользователь. Чтобы удалить ответы, выберите «Начать заново» в меню.</p></template>
 <script>
 'use strict';
 const $=s=>document.querySelector(s), reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -769,9 +770,9 @@ const softSpots=[
 function portrait(a){
  const p=readProfile(a),edge=styleOf(a);
  const special={
-  middle:['Кофе','Все 48 раз вы выбрали «Мне всё равно». Мы могли бы долго спорить о том, какой напиток вам подходит. Но, кажется, вам всё равно.','Поэтому просто кофе.'],
-  left:['Своя версия','Вам достался этот кофе, потому что на каждое утверждение вы отвечали «не про меня» — даже когда в них описывались противоположные привычки.','В одном вы точно последовательны. Из всех предложенных описаний вы не выбрали ни одного. Оставим за вами право написать своё.'],
-  right:['Все грани','Вам достался этот кофе, потому что в каждом утверждении вы нашли что-то своё. И в желании первым предложить решение, и в привычке подождать, пока выскажутся другие.','Возможно, всё решает ситуация. С такой широтой выбора остановиться на одном портрете было бы непросто.']
+  middle:['Без предпочтений','Все 48 раз вы выбрали «Мне всё равно». Мы могли бы долго спорить о том, какой напиток вам подходит. Но, кажется, вам всё равно.','Поэтому рекомендуем просто кофе.'],
+  left:['Своя версия','Мы рекомендуем вам этот кофе, потому что на каждое утверждение вы отвечали «не про меня» — даже когда в них описывались противоположные привычки.','В одном вы точно последовательны. Из всех предложенных описаний вы не выбрали ни одного. Оставим за вами право написать своё.'],
+  right:['Все грани','Мы рекомендуем вам этот кофе, потому что в каждом утверждении вы нашли что-то своё. И в желании первым предложить решение, и в привычке подождать, пока выскажутся другие.','Возможно, всё решает ситуация. С такой широтой выбора остановиться на одном портрете было бы непросто.']
  };
  if(edge){const [title,...lines]=special[edge];return {title,lines,style:edge}}
  const [top,next]=rankProfiles(p);
@@ -785,13 +786,13 @@ function portrait(a){
   const sparse=valid<12||answered<18;
   const strongest=p.axes.reduce((best,v,i)=>Math.abs(v)>Math.abs(p.axes[best])?i:best,0);
   const evidence=detailFor(p)||(Math.abs(p.axes[strongest])>=.21?softSpots[strongest][+(p.axes[strongest]>0)]:'');
-  lines.push(sparse?'Вы часто выбирали «Мне всё равно». По оставшимся ответам можно заметить отдельные предпочтения, но для цельного портрета пока мало деталей.':'Вам достался этот кофе, потому что вы по-разному подходите к похожим ситуациям. В ваших ответах нет одного устойчивого сочетания привычек.');
+  lines.push(sparse?'Вы часто выбирали «Мне всё равно». По оставшимся ответам можно заметить отдельные предпочтения, но для цельного портрета пока мало деталей.':'Мы рекомендуем вам этот кофе, потому что вы по-разному подходите к похожим ситуациям. В ваших ответах нет одного устойчивого сочетания привычек.');
   if(evidence)lines.push(evidence);
   if(note)lines.push(note);
   if(!note&&!evidence)lines.push('Если захотите уточнить портрет, вспомните последний раз, когда пришлось сделать трудный выбор. С чего вы начали? Что в итоге перевесило? Попробуйте ответить ещё раз, держа в уме этот случай.');
   return {title:sparse?'Открытый портрет':'На пересечении',lines,profile:p,partial:sparse||top.fit<.55};
  }
- lines.push('Вам достался этот кофе, потому что вы '+because,story);
+ lines.push('Мы рекомендуем вам этот кофе, потому что вы '+because,story);
  const detail=detailFor(p,top.row.slice(0,2));
  if(note||detail)lines.push(note||detail);
  if(count-answered>=12)lines.push('Вы часто выбирали «Мне всё равно». Лучше всего в портрете видны те темы, где вы заняли определённую позицию.');
@@ -1196,13 +1197,15 @@ function showIntro(){
 $('#begin').onclick=()=>intro.close();
 intro.onclose=()=>range.focus({preventScroll:true});
 const stats=(()=>{
- const counter=115174550, consentKey='cc.stats.choice.v1', completedKey='cc.stats.completed.v1';
+ const counter=115174550, consentKey='cc.stats.choice.v2', oldChoice='cc.stats.choice.v1', completedKey='cc.stats.completed.v1';
  const available=location.origin==='https://coffeepsy.ru' && counter>0;
  const read=name=>{try{return localStorage.getItem(name)}catch{return null}};
  const write=(name,v)=>{try{if(v===null)localStorage.removeItem(name);else localStorage.setItem(name,v)}catch{}};
  const box=$('#statsNotice');
- let choice=read(consentKey), active=false, priorFinish=read(completedKey)==='yes';
+ const preference=()=>read(consentKey)??(read(oldChoice)==='no'?'no':null);
+ let choice=preference(), active=false, priorFinish=read(completedKey)==='yes';
  const drinks=new Set(['Кофе','Американо','Лунго','Капучино','Раф','Латте','Флэт уайт']);
+ const labels=new Set([...portraits.map(row=>row[2]),'Без предпочтений','Своя версия','Все грани','На пересечении','Открытый портрет']);
  function send(...args){
   if(!active)return;
   try{window.ym(counter,...args)}catch{}
@@ -1223,7 +1226,10 @@ const stats=(()=>{
   }catch{active=false}
  }
  function choose(v,store=true){
-  if(store)write(consentKey,v);
+  if(store){
+   write(consentKey,v);
+   if(v==='no')write(oldChoice,'no');
+  }
   choice=v;box.hidden=choice==='yes'||choice==='no';
   if(modal.open)modal.close();
   if(choice==='yes'){enable();return}
@@ -1241,15 +1247,18 @@ const stats=(()=>{
   $('#statsDetails').onclick=settings;
   $('#statsYes').onclick=()=>choose('yes');
   $('#statsNo').onclick=()=>choose('no');
-  window.addEventListener('storage',e=>{if(e.key===consentKey||e.key===null)choose(read(consentKey),false)});
+  window.addEventListener('storage',e=>{
+   if(e.key===oldChoice&&e.newValue==='no'&&choice!=='no'){choose('no');return}
+   if(e.key===consentKey||e.key===null)choose(preference(),false)
+  });
   enable();
  }
  return {
   menu(){const b=$('#statsSetting');b.hidden=!available;b.onclick=settings},
   start(){send('reachGoal','quiz_start')},
-  finish(drink){
-   if(!active||!drinks.has(drink))return;
-   send('reachGoal','quiz_finish',{coffee:drink});
+  finish(drink,title){
+   if(!active||!drinks.has(drink)||!labels.has(title))return;
+   send('reachGoal','quiz_finish',{coffee:drink,portrait:title});
    if(priorFinish||read(completedKey)==='yes')send('reachGoal','quiz_repeat');
    priorFinish=true;write(completedKey,'yes')
   }
@@ -1330,7 +1339,7 @@ function finish(o){
  for(const line of self.lines)profile.append(el('p','',line));
  if(self.hint)profile.append(el('aside','hint',el('h3','','На что обратить внимание'),el('p','',self.hint)));
  $('#result').replaceChildren(profile);
- $('#brew').replaceChildren(el('div','eyebrow','Ваш кофе'),el('h2','headline',o.base));
+ $('#brew').replaceChildren(el('div','recommendation','Кофе, который вам нужно попробовать…'),el('h2','headline',o.base));
  if(o.extra)$('#brew').append(el('p','',o.extra));
  showScales(self);
  const section=$('#comparison');
@@ -1416,7 +1425,7 @@ function pourResult(){
  render(false,false);
  between(from,vessel.getBoundingClientRect(),520);
  if(!reducedMode)for(const node of [$('#brew'),$('#result'),$('#scales'),$('#comparison'),$('#bottom'),$('header')])node.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{delay:95,duration:390,fill:'backwards',easing:'ease-out'});
- $('#status').textContent='Результат готов. Ваш кофе — '+recipe(answers).base;
+ $('#status').textContent='Результат готов. Рекомендуем попробовать '+recipe(answers).base;
  locked=false;$('#skip').onclick=null;document.removeEventListener('keydown',escapeLoader)
  }
  function escapeLoader(e){if(e.key==='Escape')complete()}
@@ -1430,7 +1439,7 @@ function go(){
  const freshAnswer=cursor===answers.length;
  answers[cursor]=Number(range.value);cursor++;
  if(freshAnswer&&cursor===1)stats.start();
- if(freshAnswer&&cursor===count)stats.finish(recipe(answers).base);
+ if(freshAnswer&&cursor===count)stats.finish(recipe(answers).base,portrait(answers).title);
  if(cursor===count&&ready){pourResult();return}
  render(true);setTimeout(()=>locked=false,260);
 }
