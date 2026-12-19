@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru" data-theme="dark">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-J1siozZer1ep9VwyhO+/rg5/idueIiMOuAER5pyrI6w=' https://mc.yandex.ru/metrika/tag.js 'sha256-NXbr//AFrmKVTZrl/ADS0MSIbxuKcvW1/rt0fTX0xvg='; style-src 'sha256-gturuTx8RNhJzkMxD/GcWTN/KuzNai57PgtPNa0pj54='; font-src data:; img-src 'self' data: https://mc.yandex.ru; connect-src https://mc.yandex.ru; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-J1siozZer1ep9VwyhO+/rg5/idueIiMOuAER5pyrI6w=' https://mc.yandex.ru/metrika/tag.js 'sha256-NXbr//AFrmKVTZrl/ADS0MSIbxuKcvW1/rt0fTX0xvg='; style-src 'sha256-RXi21IaPwp4KRmWURCiTP6zfaBuAp24FEzZGzrMUI7k='; font-src data:; img-src 'self' data: https://mc.yandex.ru; connect-src https://mc.yandex.ru; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
 <meta name="referrer" content="no-referrer">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -391,7 +391,6 @@ header .brand{margin:0;min-height:0;max-width:none;text-wrap:nowrap;overflow-wra
 #prompt:before,#prompt:after{width:16px}
 #question{font-size:clamp(28px,min(2.85vw,4.4svh),47px);max-width:23em;min-height:3.51em;text-wrap:balance}
 #intro .lead{max-width:38ch}
-#intro .length{display:block;color:var(--fg);font-weight:550;margin-top:.38rem}
 #intro #oldVersion{margin:-10px auto 16px;font-size:13px}
 .finished main{max-width:1220px;grid-template-columns:43% 57%;row-gap:36px;padding-top:32px}
 .finished #visual{padding-right:5%}
@@ -515,7 +514,7 @@ body:has(#statsNotice:not([hidden])) main{flex:1;min-height:0;padding-bottom:24p
 <dialog id="intro" aria-labelledby="introTitle" aria-describedby="introLead introGuide">
  <canvas id="introCup" width="400" height="400" aria-hidden="true"></canvas>
  <h2 id="introTitle">Как пройти тест</h2>
- <p class="lead" id="introLead">Вспомните, как вы обычно поступаете. Если ситуация вам незнакома, представьте её.<span class="length">48 утверждений</span></p>
+ <p class="lead" id="introLead">Вспомните, как вы обычно поступаете. Если ситуация вам незнакома, представьте её.</p>
  <p id="oldVersion" hidden>Мы обновили вопросы. Прошлые ответы не влияют на новый результат.</p>
  <ul class="guide" id="introGuide">
   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h6m8 0h6M2 10v4m20-4v4"/><circle cx="12" cy="12" r="4"/></svg><p>Передвиньте ползунок или нажмите на подпись под шкалой. Середина означает <strong>«Мне всё равно»</strong>.</p></li>
